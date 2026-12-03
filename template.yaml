@@ -58,6 +58,36 @@ Resources:
             Path: /aircraft
             Method: post
 
+  GetAircraftFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.read_aircraft.get_handler
+      Runtime: python3.12
+      Environment:
+        Variables:
+          AIRCRAFT_TABLE: !Ref AircraftTable
+      Policies:
+        - DynamoDBReadPolicy: { TableName: !Ref AircraftTable }
+      Events:
+        Get:
+          Type: HttpApi
+          Properties: { Path: /aircraft/{id}, Method: GET }
+
+  ListAircraftFunction:
+    Type: AWS::Serverless::Function
+      Properties:
+        Handler: api.read_aircraft.list_handler
+        Runtime: python3.12
+        Environment:
+          Variables:
+            AIRCRAFT_TABLE: !Ref AircraftTable
+        Policies:
+          - DynamoDBReadPolicy: { TableName: !Ref AircraftTable }
+        Events:
+          List:
+            Type: HttpApi
+            Properties: { Path: /aircraft, Method: GET }
+
 Outputs:
   ApiUrl:
     Description: Base URL for the API
