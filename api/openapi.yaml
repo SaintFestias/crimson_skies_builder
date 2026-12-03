@@ -32,6 +32,35 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ValidationError'}
         '500': {description: Write failed}
+/aircraft:
+  get:
+    summary: List aircraft
+    parameters:
+      - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      - { name: next_token, in: query, schema: { type: string } }
+    responses:
+      "200":
+        description: Page of aircraft
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items: { type: array, items: { $ref: "#/components/schemas/Aircraft" } }
+                next_token: { type: string }
+      "400": { description: Bad limit or next_token }
+/aircraft/{id}:
+  get:
+    summary: Get one aircraft
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    responses:
+      "200":
+        description: Aircraft
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Aircraft" }
+      "404": { description: Not found }
 components:
   schemas:
     AircraftInput:
